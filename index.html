@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1B1E22">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Beach’s Corner">
+<title>Beach’s Corner Owners</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#1B1E22;--card:#262A30;--line:#3A4047;--ink:#F4F5F6;--mute:#B4BAC1;--red:#D0132B;--amber:#F2B441;color-scheme:dark}
+*{box-sizing:border-box;margin:0;touch-action:manipulation}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.45 "Avenir Next",Avenir,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+h1{font-size:30px;line-height:1.12;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:21px;line-height:1.2;font-weight:700}
+h3{font-size:17px;font-weight:700}
+.mute{color:var(--mute)}.small{font-size:15px}
+.num{font-variant-numeric:tabular-nums}
+
+/* lock */
+#lock{min-height:100dvh;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(rgba(27,30,34,.1) 0,rgba(27,30,34,.55) 38%,#1B1E22 62%),url(front.jpg) 50% 0/auto 56dvh no-repeat,#1B1E22}
+#lock>div{width:100%;max-width:460px;margin:0 auto;padding:24px 22px calc(26px + env(safe-area-inset-bottom))}
+#lock form{margin:20px 0 26px}
+#lock label{display:block;font-weight:600;margin-bottom:8px}
+#code{width:100%;height:54px;padding:0 16px;font-size:19px;background:var(--card);border:1px solid #6B737C;border-radius:8px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:8px 14px;border:0;border-radius:8px;background:var(--red);color:#fff;font-weight:700;font-size:18px;text-decoration:none}
+.btn.alt{background:transparent;border:1px solid #6B737C}
+#lock .btn{margin-top:12px}
+.btn[disabled]{opacity:.65}
+#err{color:var(--amber);min-height:24px;margin-top:10px}
+.logo{width:180px;display:block}
+
+/* app */
+#app{max-width:760px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 18px calc(96px + env(safe-area-inset-bottom))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.top img{width:158px}
+.top p{text-align:right;font-size:14px;line-height:1.3;color:var(--mute)}
+section>*+*{margin-top:16px}
+.card{background:var(--card);border-radius:10px;padding:18px}
+.card>*+*{margin-top:12px}
+.hero{border-radius:10px;width:100%;aspect-ratio:16/8;object-fit:cover;display:block}
+.bar{display:flex;height:22px;gap:2px;border-radius:4px;overflow:hidden}
+.bar i{display:block}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;padding:0;list-style:none}
+.key i,.dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.facts b{display:block;font-size:27px;line-height:1.15}
+.facts span{font-size:15px;color:var(--mute);line-height:1.3;display:block}
+.news{padding:0;list-style:none}
+.news li+li{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-radius:8px;padding:4px}
+.seg button{min-height:48px;border:0;border-radius:6px;background:none;font-weight:600;line-height:1.2}
+.seg button[aria-pressed=true]{background:var(--ink);color:#1B1E22}
+.map svg{width:100%;display:block;cursor:pointer;font-family:inherit}
+.homes{padding:0;list-style:none}
+.homes li+li{border-top:1px solid var(--line)}
+.homes button{display:grid;grid-template-columns:12px 1fr auto;gap:12px;align-items:center;width:100%;min-height:62px;padding:9px 0;text-align:left;background:none;border:0}
+.homes .dot{margin:0}
+.homes b{display:block;line-height:1.25}
+.homes small{font-size:15px;color:var(--mute)}
+.chart{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;align-items:end;height:190px}
+.chart div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-weight:700}
+.chart i{display:block;background:var(--red);border-radius:3px 3px 0 0;min-height:2px}
+.chart span{font-weight:400;font-size:14px;line-height:1.25;color:var(--mute);padding-top:6px;height:44px}
+.mk{display:grid;grid-template-columns:1fr auto;gap:7px 14px}
+.mk dt{color:var(--mute)}.mk dd{margin:0;font-weight:700;text-align:right}
+.who{display:flex;gap:16px;align-items:center}
+.who img{width:92px;height:92px;border-radius:10px;object-fit:cover}
+.foot{font-size:14px;line-height:1.45;color:var(--mute);border-top:1px solid var(--line);margin-top:28px;padding-top:16px}
+.foot b{color:var(--ink)}
+nav{position:fixed;inset:auto 0 0;background:#14171A;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav div{display:grid;grid-template-columns:1fr 1.35fr 1fr 1fr 1fr;max-width:760px;margin:0 auto}
+nav button{min-height:64px;border:0;background:none;color:var(--mute);font-size:14px;font-weight:600;padding:0;border-top:3px solid transparent}
+nav svg{display:block;width:24px;height:24px;margin:0 auto 3px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-current=page]{color:#fff;border-top-color:var(--red)}
+dialog{width:min(100%,560px);max-width:none;margin:auto auto 0;border:0;border-radius:14px 14px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom));background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog>*+*{margin-top:16px}
+.pill{display:inline-block;padding:3px 10px;border-radius:5px;font-size:15px;font-weight:700}
+@media(min-width:700px){dialog{margin:auto;border-radius:14px}.facts{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+
+<main id="lock">
+  <div>
+    <h1>Beach’s Corner</h1>
+    <p class="mute">Sales update for the Owners</p>
+    <form id="f">
+      <label for="code">Passcode</label>
+      <input id="code" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+      <button class="btn" id="go">Open</button>
+      <p id="err" role="alert"></p>
+      <p class="mute small">No passcode? Call Ryan at <a href="tel:+12082210995" style="color:inherit">208-221-0995</a>.</p>
+    </form>
+    <p class="small mute"><b style="color:#fff">Ryan Webster Real Estate Team</b><br><b style="color:#fff">Keller Williams Realty East Idaho</b><br>Each office independently owned and operated. Equal Housing Opportunity.</p>
+  </div>
+</main>
+
+<div id="app" hidden>
+  <header class="top"><img src="logo.png" alt="Ryan Webster Real Estate Team"><p>Sales board as of<br><b id="asof" style="color:#fff"></b></p></header>
+  <main>
+    <section data-tab="today"></section>
+    <section data-tab="homes" hidden></section>
+    <section data-tab="activity" hidden></section>
+    <section data-tab="market" hidden></section>
+    <section data-tab="ryan" hidden></section>
+  </main>
+  <footer class="foot"><b>Ryan Webster Real Estate Team</b><br><b>Keller Williams Realty East Idaho</b><br>3525 Merlin Dr, Idaho Falls, Idaho. Each office independently owned and operated. Equal Housing Opportunity.<br>Prepared for the Owners of Beach’s Corner. Please don’t pass along the passcode.</footer>
+  <nav aria-label="Screens"><div>
+    <button data-go="today"><svg viewBox="0 0 24 24"><path d="M4 5h16v15H4zM4 10h16M8 3v4M16 3v4"/></svg>Today</button>
+    <button data-go="homes"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/></svg>Townhomes</button>
+    <button data-go="activity"><svg viewBox="0 0 24 24"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>Activity</button>
+    <button data-go="market"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9M15 6h6v6"/></svg>Market</button>
+    <button data-go="ryan"><svg viewBox="0 0 24 24"><path d="M6 3h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg>Ryan</button>
+  </div></nav>
+</div>
+
+<dialog id="sheet" aria-labelledby="sheet-t"></dialog>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} }, del: (k) => { try { localStorage.removeItem(k); } catch {} } };
+const KEY = 'beachs-corner-key-v1';
+const COL = { 'Sold': ['#D0132B', '#fff'], 'Pending': ['#F2B441', '#1B1E22'], 'Under contract': ['#F2B441', '#1B1E22'], 'For sale': ['#fff', '#1B1E22'], 'Open': ['#fff', '#1B1E22'], 'Rented': ['#8C939C', '#1B1E22'] };
+const money = (n) => '$' + n.toLocaleString('en-US');
+const day = (s) => new Date(s + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+let D = null, div = 2, pack = null;
+
+/* ---- lock ---- */
+const load = async () => { const r = await fetch('data.json', { cache: 'no-store' }); if (!r.ok) throw new Error('net'); return r.json(); };
+const derive = async (code, p) => {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(code.toLowerCase().replace(/[^a-z0-9]/g, '')), 'PBKDF2', false, ['deriveBits']);
+  return new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: b64(p.salt), iterations: p.iter }, base, 256));
+};
+const open_ = async (raw, p) => {
+  const k = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(p.iv) }, k, b64(p.data))));
+};
+$('#f').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const go = $('#go'), err = $('#err');
+  err.textContent = ''; go.disabled = true; go.textContent = 'Opening…';
+  try {
+    if (!window.crypto || !crypto.subtle) throw new Error('old');
+    pack = await load();
+    const raw = await derive($('#code').value, pack);
+    const d = await open_(raw, pack);
+    store.set(KEY, btoa(String.fromCharCode(...raw)));
+    $('#code').value = '';
+    show(d);
+  } catch (x) {
+    err.textContent = x.message === 'net' || x instanceof TypeError ? 'The update didn’t load. Check your connection and try again.'
+      : x.message === 'old' ? 'This browser can’t open the update. Try Safari or Chrome.' : 'That passcode didn’t work. Check the spelling and try again.';
+  }
+  go.disabled = false; go.textContent = 'Open';
+});
+const resume = async () => {
+  const saved = store.get(KEY);
+  if (!saved) return;
+  let p;
+  try { p = await load(); } catch { if (!D) $('#err').textContent = 'The update didn’t load. Check your connection and try again.'; return; }
+  if (D && pack && p.iv === pack.iv) return;
+  try { const d = await open_(b64(saved), p); pack = p; show(d); }
+  catch { store.del(KEY); D = null; $('#app').hidden = true; $('#lock').hidden = false; $('#err').textContent = 'The passcode has changed. Ask Ryan for the new one.'; }
+};
+document.addEventListener('visibilitychange', () => { if (!document.hidden) resume(); });
+
+/* ---- screens ---- */
+const key = (list) => '<ul class="key">' + list.map(([n, l, c]) => `<li><i style="background:${c}"></i>${n} ${l}</li>`).join('') + '</ul>';
+const tabs = {
+  today() {
+    const s = D.s, parts = [[s.sold, 'sold', '#D0132B'], [s.pend, 'pending', '#F2B441'], [s.sale, 'for sale', '#fff'], [s.rent, 'rented', '#8C939C']].filter((p) => p[0]);
+    return `<h1>${s.sold} of ${s.total} townhomes sold in Div 2</h1>
+    <img class="hero" src="aerial.jpg" alt="Aerial view of the Beach’s Corner townhomes on N Beach Drive">
+    <div class="card"><h2>Where Div 2 stands</h2><div class="bar" aria-hidden="true">${parts.map((p) => `<i style="flex:${p[0]};background:${p[2]}"></i>`).join('')}</div>${key(parts)}</div>
+    <div class="card"><h2>What’s new</h2><ul class="news">${D.news.map((n) => `<li><h3>${esc(n[0])}</h3><p class="mute">${esc(n[1])}</p><p class="mute small">${esc(n[2])}</p></li>`).join('') || '<li class="mute">Nothing has changed on the sales board in the last 45 days.</li>'}</ul></div>
+    <div class="card"><h2>Div 2 sales so far</h2><div class="facts">
+      <div><b class="num">${s.ratio}%</b><span>of list price, on average</span></div>
+      <div><b class="num">$${s.vol}M</b><span>in sales, ${s.priced} townhomes with a recorded price</span></div>
+      <div><b class="num">${s.ours}</b><span>buyers brought by our own team</span></div>
+      <div><b class="num">${day(new Date(D.s.last).toISOString().slice(0, 10)).replace(/, \d+$/, '')}</b><span>last closing, ${D.s.last.slice(-4)}</span></div></div></div>
+    <div class="card"><h2>Next: Div 1</h2><p>${s.d1total} townhomes on the plat. The first ${s.d1now} are on the sales board: ${[[s.d1sold, 'sold'], [s.d1uc, 'under contract'], [s.d1sale, 'for sale'], [s.d1rent, 'rented'], [s.d1open, 'open']].filter((x) => x[0]).map((x) => x.join(' ')).join(', ')}.</p><button class="btn alt" data-div="1">See the Div 1 map</button></div>`;
+  },
+  homes() {
+    const L = D.homes.filter((h) => h.div === div), rank = { 'For sale': 0, 'Pending': 1, 'Under contract': 1, 'Open': 2, 'Rented': 3, 'Sold': 4 };
+    const n = {}; L.forEach((h) => { n[h.st] = (n[h.st] || 0) + 1; });
+    const k = Object.keys(n).sort((a, b) => rank[a] - rank[b]).map((x) => [n[x], x.toLowerCase(), COL[x][0]]);
+    if (div === 1) k.push([D.s.d1total - D.s.d1now, 'later phases', '#4A515A']);
+    const row = (h) => `<li><button data-home="${h.key}"><i class="dot" style="background:${COL[h.st][0]}"></i><span><b>${esc(h.a)}</b><small>${h.st}${h.st === 'Sold' && h.close ? ' ' + day(h.close) : ''}</small></span><b class="num">${h.st === 'Sold' ? (h.sale ? money(h.sale) : '') : money(h.price)}</b></button></li>`;
+    return `<h1>The townhomes</h1>
+    <div class="seg"><button data-div="2" aria-pressed="${div === 2}">Div 2, N Beach Dr</button><button data-div="1" aria-pressed="${div === 1}">Div 1, Sandbar Ln</button></div>
+    <div class="card map">${div === 2 ? D.map2 : D.map1}${key(k)}<p class="mute small">Tap a townhome on the map or in the list. Not to scale.</p></div>
+    <div class="card"><ul class="homes">${L.slice().sort((a, b) => rank[a.st] - rank[b.st] || (b.close || '9').localeCompare(a.close || '9') || a.a.localeCompare(b.a)).map(row).join('')}</ul></div>`;
+  },
+  activity() {
+    const m = Math.max(...D.quarters.map((x) => x[2]), 1), s = D.s;
+    const weeks = D.weekly.length ? `<ul class="news">${D.weekly.slice().sort((a, b) => b.week.localeCompare(a.week)).map((w) => `<li><h3>Week ending ${day(w.week)}</h3><p class="mute">${w.website_leads + w.saturday_signins} leads, ${w.showings} showings, ${w.offers} offers, ${w.contracts} contracts</p>${w.notes ? `<p>${esc(w.notes)}</p>` : ''}</li>`).join('')}</ul>`
+      : '<p class="mute">Leads, showings, offers and contracts will show here as the team records them.</p>';
+    return `<h1>Sales activity</h1>
+    <div class="card"><h2>Div 2 closings by quarter</h2><div class="chart num" role="img" aria-label="${D.quarters.map((x) => `${x[0]} ${x[1]}: ${x[2]}`).join(', ')}">${D.quarters.map((x, i) => `<div>${x[2]}<i style="height:${Math.round(118 * x[2] / m)}px"></i><span>${x[0]}${i === 0 || x[0] === 'Q1' ? '<br>' + x[1] : ''}</span></div>`).join('')}</div>
+    ${s.noclose ? `<p class="mute small">${s.noclose} more townhomes are counted as sold with the closing date being extended, so they aren’t in the chart yet.</p>` : ''}</div>
+    <div class="card"><h2>Buyer activity</h2>${weeks}</div>`;
+  },
+  market() {
+    return `<h1>The Bonneville County market</h1><p class="mute">Six months of sales. Months of supply is how long today’s listings would last at the current pace.</p>
+    ${D.market.map((r) => `<div class="card"><h2>${esc(r.segment)}, ${esc(r.price_range.replace('-', ' to ').replace('All prices', 'all prices'))}</h2><dl class="mk num"><dt>Sold per month</dt><dd>${r.sold_per_month}</dd><dt>Months of supply</dt><dd>${r.months_supply}</dd><dt>Days to sell</dt><dd>${r.days_to_sell}</dd><dt>For sale now</dt><dd>${r.active}</dd></dl></div>`).join('')}
+    <p class="mute small">Source: AreaPro, Snake River MLS data as of ${D.marketdate}.</p>`;
+  },
+  ryan() {
+    return `<h1>Questions? Call Ryan.</h1>
+    <div class="card"><div class="who"><img src="ryan.jpg" alt="Ryan Webster"><div><h2>Ryan Webster</h2><p class="mute">Ryan Webster Real Estate Team<br>Keller Williams Realty East Idaho</p></div></div>
+    <a class="btn" href="tel:+12082210995">Call 208-221-0995</a><a class="btn alt" href="sms:+12082210995">Text Ryan</a><a class="btn alt" href="mailto:ryanwebster@kw.com">Email Ryan</a></div>
+    <div class="card"><h2>Keep this on your phone</h2><p><b>iPhone:</b> in Safari, tap Share, then Add to Home Screen.</p><p><b>Android:</b> in Chrome, tap the menu, then Add to Home screen.</p><p class="mute small">You may need to enter the passcode one more time from the new icon.</p></div>
+    <button class="btn alt" id="out">Lock this app</button>`;
+  }
+};
+let tab = 'today';
+const paint = () => $$('[data-tab]').forEach((el) => { el.hidden = el.dataset.tab !== tab; if (!el.hidden) el.innerHTML = tabs[tab](); });
+const goTab = (t) => { tab = t; paint(); $$('[data-go]').forEach((b) => b.dataset.go === t ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')); scrollTo(0, 0); };
+const show = (d) => { const first = !D; D = d; $('#asof').textContent = d.asof; $('#lock').hidden = true; $('#app').hidden = false; first ? goTab('today') : paint(); };
+
+const sheet = $('#sheet');
+const home = (k) => {
+  const h = D.homes.find((x) => x.key === k), c = COL[h.st], f = [];
+  if (h.st === 'Sold') { if (h.sale) f.push([money(h.sale), 'sale price']); f.push([money(h.price), 'list price']); if (h.sale) f.push([(100 * h.sale / h.price).toFixed(1) + '%', 'of list price']); if (h.close) f.push([day(h.close), 'closed']); }
+  else { f.push([money(h.price), h.st === 'Open' ? 'planned price' : 'list price']); if (h.st === 'For sale' && h.listed) f.push([Math.floor((Date.now() - new Date(h.listed + 'T00:00:00')) / 864e5), 'days on market']); if (h.exp) f.push([day(h.exp), 'expected closing']); if (h.done) f.push([day(h.done), 'estimated completion']); }
+  if (h.sqft) f.push([h.sqft.toLocaleString('en-US'), 'square feet']);
+  if (h.hoa) f.push(['$' + h.hoa, 'HOA']);
+  sheet.innerHTML = `<h2 id="sheet-t" style="font-size:25px">${esc(h.a)}</h2><p><span class="pill" style="background:${c[0]};color:${c[1]}">${h.st}</span> <span class="mute">Div ${h.div}, lot ${h.lot}${h.style ? ', ' + esc(h.style.toLowerCase()) + ' front' : ''}</span></p>
+  <div class="facts" style="grid-template-columns:1fr 1fr">${f.map((x) => `<div><b class="num" style="font-size:22px">${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
+  ${h.ours ? '<p>Our team brought the buyer.</p>' : ''}${h.note ? `<p>${esc(h.note)}</p>` : ''}<button class="btn alt" data-close>Close</button>`;
+  sheet.showModal();
+};
+document.addEventListener('click', (e) => {
+  const t = e.target, b = t.closest('[data-go],[data-div],[data-home],[data-close],#out');
+  if (t === sheet) return sheet.close();
+  if (b) {
+    if (b.dataset.go) return goTab(b.dataset.go);
+    if (b.dataset.div) { div = Number(b.dataset.div); return tab === 'homes' ? paint() : goTab('homes'); }
+    if (b.dataset.home) return home(b.dataset.home);
+    if ('close' in b.dataset) return sheet.close();
+    store.del(KEY); D = null; pack = null; $$('[data-tab]').forEach((x) => { x.innerHTML = ''; }); $('#err').textContent = ''; $('#app').hidden = true; $('#lock').hidden = false; scrollTo(0, 0); return;
+  }
+  const svg = t.closest('.map svg');
+  if (svg) { // lots are small on a phone: open the nearest home within a fingertip
+    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()), px = svg.viewBox.baseVal.width / svg.clientWidth;
+    const hit = $$('g[data-k]', svg).filter((g) => g.dataset.k).map((g) => [Math.hypot(g.dataset.x - p.x, g.dataset.y - p.y), g.dataset.k]).sort((a, b) => a[0] - b[0])[0];
+    if (hit && hit[0] < 26 * px) home(hit[1]);
+  }
+});
+resume();
+</script>
+</body>
+</html>
